@@ -32,8 +32,10 @@ flowchart TD
     D --> V
     D --> F
     M --> P["Publication service"]
-    P --> G
-    P --> R["Versioned execution manifest"]
+    P --> Q["Publication validation & normalization"]
+    G -. Shared validation rules .-> Q
+    Q -->|Valid| R["Versioned execution manifest"]
+    Q -->|Invalid| D
     R --> E["Execution engine"]
 ```
 
@@ -80,6 +82,10 @@ An author adds an AI classification node and connects its structured output to a
 | --- | --- |
 | [Architecture & contracts](docs/architecture.md) | Canonical graph, capability descriptors, dynamic forms and compatibility. |
 | [Patterns & design decisions](docs/design-decisions.md) | Identity, graph reconciliation, state management, validation and trade-offs. |
+
+## Related portfolio studies
+
+[Browse the engineering knowledge base and related architecture studies](https://github.com/dperezm92/agentic-engineering-knowledge-base).
 
 ---
 
